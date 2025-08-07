@@ -1,0 +1,31 @@
+{
+  "name": "ol-layer-utils",
+  "version": "1.0.0",
+  "description": "A collection of utility functions for OpenLayers layer management",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "openlayers",
+    "ol",
+    "map",
+    "layers",
+    "typescript",
+    "utils"
+  ],
+  "author": "Giuseppe Polverino",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.7",
+    "ol": "^10.6.1"
+  }
+}

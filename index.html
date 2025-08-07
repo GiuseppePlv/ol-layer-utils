@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenLayers Layer Group Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    html,
+    body,
+    #map {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+    }
+
+
+    .layer-item {
+      margin: 4px 0;
+    }
+
+    #layer-list ul {
+      list-style-type: none;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    #layer-list li {
+      padding: 2px 0;
+      cursor: default;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .ol-layer canvas {
+      mix-blend-mode: multiply;
+    }
+  </style>
+</head>
+
+<body style="overflow: hidden;">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-4" style="overflow: scroll;max-height: 820px;">
+        <h3>Layers</h3>
+        <div id="layer-list"></div>
+        <hr>
+        <div class="accordion" id="accordionExample">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                aria-expanded="true" aria-controls="collapseOne">
+                Search layers by level (all children)
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+
+                <div style="padding: 5px 0px;">
+
+                  <h5>getLayersByLevel</h5>
+                  <div class="mb-3">
+                    <input type="number" id="level-input" class="form-control" placeholder="Enter level"
+                      style="width: 200px; display: inline-block; margin-right: 10px;">
+                    <button id="search-level-btn" class="btn btn-primary">Search</button>
+                  </div>
+                  <div id="level-search-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Search group layer by param
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <div style="padding: 5px 0px;">
+                  <h5>findLayerByParam</h5>
+                  <div class="mb-3" style="display: flex; align-items: center; gap: 10px;">
+                    <select id="param-select" class="form-select" style="width: 100px; flex-shrink: 0;">
+                      <option value="name">name</option>
+                      <option value="level">level</option>
+                    </select>
+                    <input type="text" id="param-value" class="form-control" placeholder="Enter value"
+                      style="width: 150px;">
+                    <button id="search-layers-btn" class="btn btn-primary" style="flex-shrink: 0;">Search</button>
+                  </div>
+                  <div id="search-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                Toggle layer visibility by name
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <div id="toggle-tool" style="padding: 5px 0px">
+                  <h5>toggleLayerVisibilityByName</h5>
+                  <select id="layer-select" class="form-select layer-select"
+                    style="width: 200px; display: inline-block; margin-right: 10px;">
+                    <!-- Options added from ts -->
+                  </select>
+                  <button id="toggle-visibility-btn" class="btn btn-primary mb-3">Toggle Visibility</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                Zoom to layer by name
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <div style="padding: 5px 0px;">
+                  <h5>zoomToLayerByName</h5>
+                  <select id="zoomLayerSelect" class="form-select layer-select"
+                    style="width: 200px; display: inline-block; margin-right: 10px;">
+                    <!-- Options added from ts -->
+                  </select>
+                  <button id="zoomToLayerBtn" class="btn btn-primary mb-3">Zoom</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                All Layers name
+              </button>
+            </h2>
+            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <div style="padding: 5px 0px;">
+                  <h5>All Layers name (getAllLayers)</h5>
+                  <button id="show-all-layers-btn" class="btn btn-primary mb-3">Get all layers name</button>
+                  <div id="all-layers-list">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr>
+
+      </div>
+
+      <div class="col-8">
+        <div id="map"></div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <script type="module" src="/src/demo/main.ts"></script>
+</body>
+
+</html>
